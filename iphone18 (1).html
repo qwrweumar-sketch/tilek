@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>iPhone 18 — Будущее в твоих руках</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Montserrat:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --black: #080808;
+    --white: #f5f5f0;
+    --silver: #c8c8c8;
+    --accent: #e8d5b0;
+    --gold: #c9a96e;
+    --dim: #555;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'Montserrat', sans-serif;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1.5rem 4rem;
+    background: rgba(8,8,8,0.7);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  .logo { font-family: 'Playfair Display', serif; font-size: 1.4rem; letter-spacing: 0.1em; color: var(--accent); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a { color: var(--silver); text-decoration: none; font-size: 0.8rem; letter-spacing: 0.15em; text-transform: uppercase; transition: color 0.3s; }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center;
+    position: relative;
+    padding: 8rem 2rem 4rem;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 60% 50% at 50% 60%, rgba(201,169,110,0.12), transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-tag {
+    font-size: 0.7rem; letter-spacing: 0.4em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(4rem, 12vw, 10rem);
+    font-weight: 900;
+    line-height: 0.9;
+    letter-spacing: -0.02em;
+    background: linear-gradient(160deg, #fff 30%, var(--gold) 100%);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    opacity: 0; animation: fadeUp 1s 0.5s forwards;
+  }
+
+  .hero-sub {
+    font-size: clamp(1rem, 2vw, 1.3rem);
+    font-weight: 300;
+    color: var(--silver);
+    margin-top: 1.5rem;
+    letter-spacing: 0.05em;
+    opacity: 0; animation: fadeUp 1s 0.7s forwards;
+  }
+
+  /* Phone mockup */
+  .phone-wrap {
+    margin: 4rem auto 0;
+    position: relative;
+    width: 200px;
+    opacity: 0; animation: fadeUp 1.2s 0.9s forwards;
+  }
+
+  .phone {
+    width: 200px; height: 400px;
+    border: 2px solid rgba(201,169,110,0.4);
+    border-radius: 36px;
+    background: linear-gradient(160deg, #1a1a1a, #0a0a0a);
+    position: relative;
+    box-shadow:
+      0 0 60px rgba(201,169,110,0.15),
+      inset 0 0 40px rgba(255,255,255,0.02);
+    overflow: hidden;
+  }
+
+  .phone::before {
+    content: '';
+    position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+    width: 60px; height: 10px;
+    background: #111;
+    border-radius: 20px;
+  }
+
+  .phone-screen {
+    position: absolute; inset: 6px;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #0d1117, #111827);
+    overflow: hidden;
+  }
+
+  .phone-glow {
+    position: absolute; inset: 0;
+    background: radial-gradient(circle at 50% 40%, rgba(201,169,110,0.3), transparent 60%);
+    animation: pulse 3s ease-in-out infinite;
+  }
+
+  .phone-text {
+    position: absolute; bottom: 30px; left: 0; right: 0;
+    text-align: center;
+    font-size: 0.55rem; letter-spacing: 0.2em; color: var(--gold); text-transform: uppercase;
+  }
+
+  .scroll-hint {
+    margin-top: 3rem;
+    font-size: 0.65rem; letter-spacing: 0.3em; color: var(--dim); text-transform: uppercase;
+    opacity: 0; animation: fadeUp 1s 1.4s forwards;
+  }
+
+  /* SPECS */
+  .section {
+    padding: 8rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.65rem; letter-spacing: 0.4em; text-transform: uppercase; color: var(--gold);
+    margin-bottom: 1rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1.1;
+    margin-bottom: 3rem;
+  }
+
+  /* Grid cards */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5px;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .card {
+    background: var(--black);
+    padding: 2.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.4s;
+  }
+
+  .card:hover { background: #0f0f0f; }
+
+  .card::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.3), transparent);
+    transform: scaleX(0);
+    transition: transform 0.4s;
+  }
+  .card:hover::after { transform: scaleX(1); }
+
+  .card-icon { font-size: 2rem; margin-bottom: 1.2rem; }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--accent); }
+  .card-text { font-size: 0.85rem; line-height: 1.7; color: var(--silver); font-weight: 300; }
+
+  /* MODELS */
+  .models-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .model-card {
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 4px;
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.4s, transform 0.4s;
+  }
+
+  .model-card:hover { border-color: rgba(201,169,110,0.4); transform: translateY(-6px); }
+
+  .model-card.featured {
+    border-color: rgba(201,169,110,0.3);
+    background: linear-gradient(160deg, rgba(201,169,110,0.05), transparent);
+  }
+
+  .model-badge {
+    position: absolute; top: 1rem; right: 1rem;
+    font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--gold); border: 1px solid var(--gold);
+    padding: 0.2rem 0.6rem; border-radius: 2px;
+  }
+
+  .model-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; margin-bottom: 0.5rem;
+  }
+
+  .model-price {
+    font-size: 0.8rem; color: var(--gold); letter-spacing: 0.1em; margin-bottom: 1.5rem;
+  }
+
+  .model-features { list-style: none; text-align: left; }
+  .model-features li {
+    font-size: 0.8rem; color: var(--silver); padding: 0.5rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-weight: 300;
+  }
+  .model-features li::before { content: '— '; color: var(--gold); }
+
+  /* DIVIDER */
+  .divider {
+    width: 100%; height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(201,169,110,0.3), transparent);
+    margin: 2rem 0;
+  }
+
+  /* TIMELINE */
+  .timeline {
+    position: relative;
+    padding-left: 3rem;
+    margin-top: 3rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--gold), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 3rem;
+    padding-left: 1rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute; left: -3rem;
+    top: 0.4rem;
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--gold);
+  }
+
+  .timeline-date { font-size: 0.7rem; color: var(--gold); letter-spacing: 0.2em; margin-bottom: 0.4rem; text-transform: uppercase; }
+  .timeline-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 0.5rem; }
+  .timeline-text { font-size: 0.82rem; color: var(--silver); line-height: 1.7; font-weight: 300; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding: 3rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    color: var(--dim); font-size: 0.75rem; letter-spacing: 0.1em;
+  }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.6; }
+    50%       { opacity: 1; }
+  }
+
+  /* Intersection observer reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 768px) {
+    nav { padding: 1.2rem 1.5rem; }
+    .nav-links { display: none; }
+    .section { padding: 5rem 1.5rem; }
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">iPhone XVIII</div>
+  <ul class="nav-links">
+    <li><a href="#specs">Характеристики</a></li>
+    <li><a href="#models">Модели</a></li>
+    <li><a href="#timeline">Даты выхода</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <p class="hero-tag">Осень 2026 · Apple</p>
+  <h1>iPhone 18</h1>
+  <p class="hero-sub">Новая эра. Складной форм-фактор. Чип A20.</p>
+
+  <div class="phone-wrap">
+    <div class="phone">
+      <div class="phone-screen">
+        <div class="phone-glow"></div>
+        <div class="phone-text">iPhone 18 Pro</div>
+      </div>
+    </div>
+  </div>
+
+  <p class="scroll-hint">↓ &nbsp; Прокрутите вниз</p>
+</section>
+
+<!-- SPECS -->
+<section class="section" id="specs">
+  <div class="reveal">
+    <p class="section-label">Технологии</p>
+    <h2 class="section-title">Что нас ждёт</h2>
+  </div>
+
+  <div class="cards reveal">
+    <div class="card">
+      <div class="card-icon">⚡</div>
+      <div class="card-title">Чип A20</div>
+      <div class="card-text">По слухам, Apple перейдёт на 2-нм техпроцесс TSMC, что обеспечит значительный прирост производительности и энергоэффективности по сравнению с A18.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🤖</div>
+      <div class="card-title">Apple Intelligence 2.0</div>
+      <div class="card-text">Новое поколение ИИ-функций: улучшенный Siri, более глубокая интеграция с приложениями и расширенные возможности генерации прямо на устройстве.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">📸</div>
+      <div class="card-title">Камера нового уровня</div>
+      <div class="card-text">Ожидается обновлённая система камер с улучшенной оптикой и обработкой изображений на базе ИИ для Pro-моделей.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🪟</div>
+      <div class="card-title">Складной экран</div>
+      <div class="card-text">Первый складной iPhone в истории: внешний дисплей 5,3" и внутренний 7,6". Книжный форм-фактор, Touch ID в кнопке питания.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">🔋</div>
+      <div class="card-title">Автономность</div>
+      <div class="card-text">Новый чип и оптимизированная архитектура обещают заметное увеличение времени работы без подзарядки.</div>
+    </div>
+    <div class="card">
+      <div class="card-icon">✨</div>
+      <div class="card-title">Дизайн</div>
+      <div class="card-text">Ожидается утончённый редизайн с новыми цветами и материалами корпуса, а также обновлённая Dynamic Island.</div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- MODELS -->
+<section class="section" id="models">
+  <div class="reveal">
+    <p class="section-label">Линейка</p>
+    <h2 class="section-title">Четыре модели</h2>
+  </div>
+
+  <div class="models-grid reveal">
+    <div class="model-card featured">
+      <span class="model-badge">Новинка</span>
+      <div class="model-name">iPhone 18 Fold</div>
+      <div class="model-price">от ~$1999</div>
+      <ul class="model-features">
+        <li>Внешний экран 5,3"</li>
+        <li>Внутренний экран 7,6"</li>
+        <li>Touch ID</li>
+        <li>Чип A20</li>
+        <li>Осень 2026</li>
+      </ul>
+    </div>
+    <div class="model-card featured">
+      <span class="model-badge">Pro Max</span>
+      <div class="model-name">iPhone 18 Pro Max</div>
+      <div class="model-price">от ~$1299</div>
+      <ul class="model-features">
+        <li>Дисплей 6,9" ProMotion</li>
+        <li>Тройная камера</li>
+        <li>Face ID</li>
+        <li>Чип A20</li>
+        <li>Осень 2026</li>
+      </ul>
+    </div>
+    <div class="model-card">
+      <div class="model-name">iPhone 18 Pro</div>
+      <div class="model-price">от ~$999</div>
+      <ul class="model-features">
+        <li>Дисплей 6,3" ProMotion</li>
+        <li>Тройная камера</li>
+        <li>Face ID</li>
+        <li>Чип A20</li>
+        <li>Осень 2026</li>
+      </ul>
+    </div>
+    <div class="model-card">
+      <div class="model-name">iPhone 18</div>
+      <div class="model-price">от ~$799</div>
+      <ul class="model-features">
+        <li>Стандартный дисплей</li>
+        <li>Двойная камера</li>
+        <li>Face ID</li>
+        <li>Чип A20</li>
+        <li>Весна 2027</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- TIMELINE -->
+<section class="section" id="timeline">
+  <div class="reveal">
+    <p class="section-label">Расписание</p>
+    <h2 class="section-title">Когда ждать</h2>
+  </div>
+
+  <div class="timeline reveal">
+    <div class="timeline-item">
+      <div class="timeline-date">Осень 2026</div>
+      <div class="timeline-title">iPhone 18 Pro, 18 Pro Max, 18 Fold</div>
+      <div class="timeline-text">Apple впервые разделила линейку: осенью выйдут только флагманы от $999. Это самый значительный сдвиг в стратегии выпуска iPhone за всю историю бренда.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Весна 2027</div>
+      <div class="timeline-title">iPhone 18 и iPhone 18e</div>
+      <div class="timeline-text">Более доступные версии появятся примерно через полгода после флагманов — новая стратегия Apple для охвата разных ценовых сегментов.</div>
+    </div>
+    <div class="timeline-item">
+      <div class="timeline-date">Сейчас</div>
+      <div class="timeline-title">Слухи и прогнозы</div>
+      <div class="timeline-text">Большинство данных основаны на утечках аналитиков и инсайдеров. Официальных анонсов от Apple пока не было — ждём осени 2026.</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Концепт-страница · Данные основаны на слухах и утечках</span>
+  <span>iPhone 18 · Apple</span>
+</footer>
+
+<script>
+  // Intersection Observer for reveal animations
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 100);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
